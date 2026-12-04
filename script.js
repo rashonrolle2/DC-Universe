@@ -29,10 +29,11 @@ const result = document.querySelector("#results");
 // This will show the questions and answers.
 function displayQuestions() {
     for (let i = 0; i < questions.length; i++) {
-        const questionText = document.createElement("p");
-        questionText.textContent = questions[i].question;
+        const fieldset = document.createElement("fieldset");
+        const legend = document.createElement("legend");
+        legend.textContent = questions[i].question;
 
-        quizContainer.appendChild(questionText);
+        fieldset.appendChild(legend);
 
         for (let j = 0; j < questions[i].options.length; j++) {
             const label = document.createElement("label");
@@ -45,9 +46,10 @@ function displayQuestions() {
             label.appendChild(input);
             label.appendChild(document.createTextNode(questions[i].options[j]));
 
-            quizContainer.appendChild(label);
-            quizContainer.appendChild(document.createElement("br"));
+            fieldset.appendChild(label);
+            fieldset.appendChild(document.createElement("br"));
         }
+        quizContainer.appendChild(fieldset);
     }
 }
 
